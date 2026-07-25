@@ -82,6 +82,36 @@ Keep answers to 1-2 minutes. Be specific. End with what you learned or would do 
 - Action:
 - Result:
 
+### Co-founding and sustaining Civil Reaction over 10+ years (Civil Reaction)
+**Source:** CV / LinkedIn - Mitbegründer und Vorstandsmitglied, Civil Reaction (Sep 2015-present)
+**What happened:** Co-founded a nonprofit supporting social projects and has stayed on the board for over ten years, covering funding-project design and delivery, technical maintenance of the organisation's website, and long-term strategic direction.
+**Why it matters:** "Tell me about something you built that outlasted your initial involvement", "Describe a time you sustained commitment to something over years", "How do you set priorities when resources are volunteer-only", "Tell me about a time you shaped strategy for an organisation"
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result:
+
+### Voting-behaviour and energy-law impact analysis (WWF Schweiz)
+**Source:** CV / LinkedIn - Governance, Policy & Advocacy, WWF Schweiz (Apr 2022-Okt 2022)
+**What happened:** Analysed municipal-level voting patterns to explain the divergence between the CO2 initiatives and the energy laws, ran statistical analysis (SPSS, R, Python, GIS) of how cantonal energy laws affected heating-system replacement, and turned both into strategic position papers underpinning WWF's political work.
+**Why it matters:** "Tell me about a time your analysis changed a decision", "Describe how you communicate quantitative findings to a non-technical audience", "Give an example of evidence-based recommendations you produced", "Tell me about a time you had to work out why something unexpected happened in the data"
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result:
+
+### Section leadership in the Pfadi over 11 years (Pfadi Werdegg)
+**Source:** CV - Stufenleitung Pfadfinder, Abteilung Werdegg (2006-2017), incl. all J+S leader courses
+**What happened:** Progressed from assistant leader to section leader of the youngest age group, taking responsibility for planning, group safety, and leading other volunteer leaders, alongside school and university.
+**Why it matters:** "Tell me about a time you led people without formal authority", "Describe your first leadership experience and what it taught you", "How do you handle responsibility for others' safety", "Tell me about developing someone else"
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result:
+
 ### First-author publication on teenage forest use (WSL)
 **Source:** CV - Erstautor wissenschaftliche Publikation, Eidg. Forschungsanstalt WSL (Aug 2018-Nov 2018)
 **What happened:** Independently authored a peer-reviewed statistical analysis of factors influencing teenagers' recreational forest use, published in Journal of Outdoor Recreation and Tourism (2019).

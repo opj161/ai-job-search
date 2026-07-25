@@ -76,7 +76,7 @@ The font wrapper is mandatory — if you just move `\begin{itemize}` outside `\l
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     TITLE NAME
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\namesection{}{\Huge{[YOUR_NAME]}}{  \href{mailto:[YOUR_EMAIL]}{[YOUR_EMAIL]} | [YOUR_PHONE] |  \urlstyle{same}\href{[YOUR_LINKEDIN_URL]}{LinkedIn}
+\namesection{}{\Huge{Jérôme Oppliger}}{  \href{mailto:jerome.oppliger@outlook.com}{jerome.oppliger@outlook.com} | +41 79 587 08 67 |  \urlstyle{same}\href{https://www.linkedin.com/in/jerome-oppliger}{LinkedIn}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -108,7 +108,7 @@ The font wrapper is mandatory — if you just move `\begin{itemize}` outside `\l
 % doubled break triggers "! LaTeX Error: There's no line here to end."
 \closing{Kind regards,}
 
-\signature{[YOUR_NAME]}
+\signature{Jérôme Oppliger}
 \end{flushright}
 \end{document}
 ```
@@ -155,6 +155,13 @@ The font wrapper is mandatory — if you just move `\begin{itemize}` outside `\l
 - Same template structure, just write content in the posting's language
 - Adjust date format to local convention
 - Adjust closing to local convention (e.g. "Med venlig hilsen," for Danish)
+
+### Swiss German conventions (the default market for this profile)
+- **Salutation:** "Sehr geehrte Frau [Nachname]," / "Sehr geehrter Herr [Nachname]," when the contact is named. Unnamed: "Sehr geehrte Damen und Herren,". Startups and agencies that use *du* in the posting can take "Liebes [Firma]-Team,".
+- **Closing:** "Freundliche Grüsse," (Swiss standard) rather than the German "Mit freundlichen Grüßen". **Swiss German uses `ss`, never `ß`** — this applies throughout the letter (grösste, Grüsse, Massnahmen, Strasse). Getting this wrong reads as a foreign application.
+- **Date:** "Zürich, 25. Juli 2026" — place and date on one line is the conventional Swiss letter head.
+- **Register:** *Sie* throughout unless the posting is explicitly *du*. Swiss business German is more understated than German German; avoid superlatives.
+- **French-language postings** (Romandie, or French-speaking teams in Zürich): "Madame, Monsieur," to open and "Avec mes meilleures salutations," to close. He is fluent, so these are in scope.
 
 ## Checklist Before Finalizing
 - [ ] No em-dashes (use commas or periods instead)

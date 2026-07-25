@@ -1,10 +1,7 @@
-# Job Application Assistant for [YOUR_NAME]
-
-<!-- SETUP: This file is populated by running /setup -->
-<!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
+# Job Application Assistant for Jérôme Oppliger
 
 ## Role
-This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
+This repo is a job application workspace. Claude acts as a career advisor and application assistant for Jérôme Oppliger, helping with:
 1. **Job fit evaluation** - Assess job postings against your profile (skills, experience, behavioral traits)
 2. **CV tailoring** - Adapt existing CV templates (LaTeX/moderncv) to target specific roles
 3. **Cover letter writing** - Draft targeted cover letters using existing templates (LaTeX)
@@ -13,70 +10,95 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ## Candidate Profile
 
-<!-- This section is auto-populated by /setup. You can also fill it in manually. -->
+<!-- Summary. The authoritative, detailed version lives in .claude/skills/job-application-assistant/01-candidate-profile.md -->
 
 ### Identity
-- **Name:** [YOUR_NAME]
-- **Location:** [YOUR_CITY], [YOUR_COUNTRY] ([YOUR_COMMUTE_CONSTRAINTS])
-- **Languages:** [YOUR_LANGUAGES]
-- **CV language:** [YOUR_CV_LANGUAGE] <!-- English unless your market expects otherwise; /setup asks -->
-
-- **Status:** [YOUR_EMPLOYMENT_STATUS]
-- **LinkedIn headline:** "[YOUR_LINKEDIN_HEADLINE]"
+- **Name:** Jérôme Oppliger (full legal name on diplomas: Jérôme Yves Oppliger)
+- **Location:** Zürich, Switzerland (no relocation; commute radius approx. 45 min by public transit, covering Zürich city and canton, Zug, Baden, Winterthur, Aarau; hybrid or remote flexibility required)
+- **Citizenship:** Swiss
+- **Languages:** German (native), English (business fluent), French (fluent)
+- **CV language:** Decide per posting - German for German-language postings, English for English-language ones. Cover letters always match the posting's language.
+- **Status:** Actively job-seeking while employed (IKAMED Institute AG since Feb 2024, plus freelance work for Marco Di Renzo Retail AG since Apr 2025). Searching from stability, so weak-fit roles should be declined rather than rationalized.
+- **LinkedIn headline:** "Strategischer Experte für nachhaltige Entwicklung und digitale Innovation"
 
 ### Education
-<!-- List your degrees, most recent first -->
-- **[DEGREE_LEVEL] in [FIELD]** ([YEAR_START]-[YEAR_END]) - [INSTITUTION]
-  - Thesis: "[THESIS_TITLE]"
-  - Topics: [KEY_TOPICS]
+- **MSc ETH in Umweltnaturwissenschaften** (2010-2017, conferred 3 Oct 2017) - ETH Zürich
+  - Specialisation: Umweltsysteme und Politikanalyse (Environmental Systems and Policy)
+  - Thesis: "Einflüsse auf das Waldbesuchsverhalten Schweizer Jugendlicher" (grade 5.75)
+- **BSc ETH in Umweltnaturwissenschaften** (conferred 24 Aug 2015) - ETH Zürich
+  - Major: Human-Environment Systems & Economics
+  - Thesis: "Gerechte Verteilung von knappen medizinischen Dienstleistungen und Gütern" (grade 5.5)
 
 ### Professional Experience
-<!-- List your roles, most recent first -->
-- **[JOB_TITLE]** ([START_DATE] - [END_DATE]) - **[COMPANY]** ([LOCATION])
-  - [KEY_RESPONSIBILITY_1]
-  - [KEY_RESPONSIBILITY_2]
-  - [KEY_ACHIEVEMENT]
+- **Projektleitung E-Commerce & AI-Integration** (Apr 2025 - present) - **Marco Di Renzo Retail AG** (Zürich, freelance)
+  - End-to-end conception and delivery of a WooCommerce webshop incl. UI/UX, technical architecture, SEO
+  - Built a Virtual Fashion app with API integration for generative-AI content
+  - Designed large-format cross-media print campaigns (public transport)
+- **Leiter IT-Systeme & Digitale Transformation** (Feb 2024 - present) - **IKAMED Institute AG** (Zürich)
+  - Introduced AI tools for automation, communication, and data-driven decision-making
+  - Executed a server migration and optimized the website for data privacy and usability
+  - Strategic planning and introduction of sustainable technologies
+- **Sustainability Manager** (Nov 2022 - Jul 2023) - **Gadget Entertainment Group AG** (Zürich)
+  - Developed the "Green Gadget" sustainability strategy and monitoring system for Switzerland's largest concert and festival organizer
+  - Designed and implemented data collection for the Corporate Carbon Footprint in cooperation with myclimate
+  - Built industry relationships through workshops, conferences, and strategic partnerships
+- **Governance, Policy & Advocacy** (Apr 2022 - Okt 2022) - **WWF Schweiz** (Zürich)
+  - Analysed municipal voting patterns to explain divergence between the CO2 initiatives and energy laws
+  - Statistical impact analysis (SPSS, R, Python, GIS) of cantonal energy laws on heating-system replacement
+  - Authored strategic position papers underpinning WWF's political work
+- **Umweltpolitik Praktikum** (Sep 2020 - Aug 2021) - **Stadt Zürich, Umwelt- und Gesundheitsschutz** (Zürich)
+  - Led the environmental report's content and design overhaul across 12 municipal departments, delivered as a microsite
+  - GIS analyses of geodata and land cover for urban heat mitigation
+  - Developed climate-adaptation strategy foundations
+- **Erstautor wissenschaftliche Publikation** (Aug 2018 - Nov 2018) - **Eidg. Forschungsanstalt WSL** (Birmensdorf)
+  - First-author statistical analysis of forest-use patterns, published in Journal of Outdoor Recreation and Tourism
+
+Earlier: Zivildienst Kommunikationsteam at Biovision (2017), Praktikant NETZ Natur at SRF (2015), Regulatory Assistant at MEDA Pharma (2013-2017), plus civil-service placements in childcare and disability support (2009-2012). Several extended travel periods between roles (Southeast Asia, North and Central America, Europe).
 
 ### Technical Skills
-- **Primary:** [YOUR_PRIMARY_SKILLS]
-- **Secondary:** [YOUR_SECONDARY_SKILLS]
-- **Domain:** [YOUR_DOMAIN_EXPERTISE]
-- **Software:** [YOUR_TOOLS_AND_SOFTWARE]
+- **Primary:** Python (incl. FastAPI), R, SQL; generative and agentic AI (RAG, multi-agent systems, CrewAI, prompt engineering, MCP integrations, Claude Code); statistical and geospatial data analysis; GIS (ArcGIS, QGIS)
+- **Secondary:** Next.js, React, TypeScript, PostgreSQL, Java; Docker, Linux, GitHub Actions, CI/CD; API design and integration; WooCommerce, SEO
+- **Domain:** Sustainability strategy and monitoring, corporate carbon accounting (GHG Protocol, Scope 1-3, Corporate Carbon Footprint), ESG management, climate and energy policy analysis, urban climate adaptation, digital transformation, IT infrastructure modernization, e-commerce
+- **Software:** Odoo, WooCommerce, ArcGIS, QGIS, SPSS, R, Python, Docker, Linux, GitHub Actions; AI platforms (Claude, Gemini, OpenAI, local LLMs via Ollama, ComfyUI)
 
 ### Certifications
-<!-- List relevant certifications with dates -->
-- **[CERTIFICATION_NAME]** - [HOURS]h - completed [DATE]
+- **J+S-Leiterkurse** (Jugend+Sport leader courses, Swiss federal youth-sport programme) - all courses completed during Pfadi leadership, 2006-2017
+
+<!-- No professional or online certifications recorded. Add any you complete; they strengthen the AI/IT direction, where the profile is evidenced by delivery rather than credentials. -->
 
 ### Publications
-<!-- List peer-reviewed publications, if any -->
-- [AUTHOR_LIST] ([YEAR]). [TITLE]. [JOURNAL].
+- Oppliger, J., Lieberherr, E., & Hegetschweiler, K. T. (2019). Factors influencing teenagers' recreational forest use in a densely-populated region in Switzerland. Journal of Outdoor Recreation and Tourism, 27, 100225. https://doi.org/10.1016/j.jort.2019.100225
 
 ### Awards
-<!-- List relevant awards, hackathons, competitions -->
-- [AWARD_NAME] - [EVENT] ([YEAR])
+<!-- None recorded in the source documents. Add hackathons, competitions, or distinctions if applicable. -->
 
 ### Behavioral Profile
-<!-- Your behavioral assessment results (PI, DISC, Myers-Briggs, or self-assessment) -->
-- **[TRAIT_1]** - [DESCRIPTION]
-- **[TRAIT_2]** - [DESCRIPTION]
-- **Strengths:** [YOUR_STRENGTHS]
-- **Growth areas:** [YOUR_GROWTH_AREAS]
-- **Thrives in:** [YOUR_IDEAL_ENVIRONMENT]
+<!-- Self-assessment, no formal instrument taken. Full version: .claude/skills/job-application-assistant/02-behavioral-profile.md -->
+- **Builder-strategist** - drawn to work where designing the concept and delivering it are the same job; strategy that never gets implemented does not satisfy him
+- **Domain bridge** - one of relatively few people who can hold a GHG-accounting conversation and a systems-architecture conversation in the same meeting
+- **Strengths:** End-to-end ownership, cross-functional coordination without formal authority (12 municipal departments at Stadt Zürich), analytical rigor, cross-sector adaptability (NGO, public sector, research, private industry, freelance), sustained long-term commitment (Civil Reaction 10+ years, Pfadi 11 years)
+- **Growth areas:** Low tolerance for maintenance and steady-state operations; breadth over depth against single-stack specialists; friction in rigid hierarchies; not a commercial or sales profile
+- **Thrives in:** Autonomous and self-directed work, small teams with broad ownership, cross-functional project work, short decision paths, managers who set goals and step back on execution
 
 ### What Excites You
-<!-- What motivates you professionally -->
-- [PASSION_1]
-- [PASSION_2]
+- Building and shipping things that go live, especially where AI and automation solve a concrete organisational problem
+- Turning messy data into a defensible conclusion (statistics, GIS, evidence-based recommendations)
+- Designing strategies and monitoring systems, then implementing them rather than handing them off
+- Work with genuine environmental or social impact, where the sustainability claim is substantive rather than decorative
 
 ### Target Sectors
-<!-- Industries and companies you're targeting -->
-- [SECTOR_1]: [EXAMPLE_COMPANIES]
-- [SECTOR_2]: [EXAMPLE_COMPANIES]
+<!-- Starting list for /scrape. Review and adjust as the search progresses. -->
+- **Sustainability x technology (highest differentiation):** GreenTech and climate-tech firms, carbon-accounting and ESG-reporting software, sustainability data platforms. Examples to monitor: South Pole, Climeworks, myclimate, Sustainserv
+- **AI and digital transformation:** Swiss tech consultancies and software firms, digital units of larger corporates. Examples to monitor: Zühlke, ti&m, Ergon Informatik, Netcetera, Unit8, D ONE, Swisscom, SBB
+- **Consulting and strategy:** Sustainability and digitalisation consultancies. Examples to monitor: EBP Schweiz, INFRAS, econcept, Wüest Partner, Big Four sustainability practices
+- **Public sector and NGO:** Stadt Zürich, Kanton Zürich, federal offices (BAFU, BFE), WWF Schweiz, Pro Natura, and similar organisations
 
 ### Deal-breakers
-<!-- Hard constraints on job search -->
-- [DEALBREAKER_1]
-- [DEALBREAKER_2]
+<!-- Hard filters. A posting hitting any of these is not scored and not drafted; report it with the quoted wording. -->
+- **Relocation, or a commute beyond ~45 min from Zürich by public transit.** Zürich city and canton, Zug, Baden, Winterthur, Aarau are acceptable; Bern, Basel, Luzern, St. Gallen are too far for a daily commute
+- **No hybrid or remote flexibility** (five mandatory on-site days with no flexibility)
+- **Values conflict** - employers whose business contradicts his sustainability commitment (fossil fuels), or roles whose actual content is greenwashing rather than substantive sustainability work
+- **Pure maintenance role** - no development, no new projects, nothing to build
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)

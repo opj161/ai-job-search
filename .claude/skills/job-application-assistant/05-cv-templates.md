@@ -32,29 +32,28 @@ Expected output: `Output written on main_<company>_<role>.pdf (2 pages, ...)`. A
 % Force both first and last name AND section headings to render in moderncv
 % blue (color1). Default banking on lualatex+MiKTeX leaves these black, which
 % looks inconsistent with the rest of the blue accent scheme.
+% \providecommand stubs first - see "Preamble portability" below.
+\providecommand*{\firstnamestyle}[1]{#1}
+\providecommand*{\lastnamestyle}[1]{#1}
+\providecommand*{\sectionstyle}[1]{#1}
 \renewcommand*{\firstnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
 \renewcommand*{\lastnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
 \renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
 
 \usepackage[utf8]{inputenc}
-\usepackage{hyperref}
-\hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    filecolor=magenta,
-    urlcolor=blue,
-    pdftitle={[YOUR_NAME] - CV},
-    pdfpagemode=FullScreen,
-}
+\usepackage{needspace}
+% Never \usepackage{hyperref} here - see "Preamble portability" below.
+\PassOptionsToPackage{colorlinks=true,linkcolor=blue,filecolor=magenta,urlcolor=blue}{hyperref}
+\AtBeginDocument{\hypersetup{pdftitle={Jérôme Oppliger - CV}}}
 \usepackage[scale=0.77]{geometry}
 \usepackage{import}
 
-% Personal data
-\name{[FIRST_NAME]}{[LAST_NAME]}
-\address{[YOUR_ADDRESS]}{}{}
-\phone[mobile]{[YOUR_PHONE]}
-\email{[YOUR_EMAIL]}
-\extrainfo{\href{[YOUR_LINKEDIN_URL]}{LinkedIn}, \href{[YOUR_GITHUB_URL]}{GitHub}}
+% Personal data (no GitHub profile exists - do not add a GitHub link)
+\name{Jérôme}{Oppliger}
+\address{Zürich, Switzerland}{}{}
+\phone[mobile]{+41 79 587 08 67}
+\email{jerome.oppliger@outlook.com}
+\extrainfo{\href{https://www.linkedin.com/in/jerome-oppliger}{LinkedIn}}
 
 \begin{document}
 \makecvtitle
@@ -69,6 +68,21 @@ Expected output: `Output written on main_<company>_<role>.pdf (2 pages, ...)`. A
 
 \end{document}
 ```
+
+### Preamble portability (two errors this template used to produce)
+
+Both were found and fixed during `/setup` by actually compiling `cv/main_example.tex` on this machine (TeX Live, lualatex). Keep both fixes in every generated CV.
+
+**1. `! LaTeX Error: Command \firstnamestyle undefined.`**
+Some moderncv versions render the banking style through `moderncvheadiii`, which never defines `\firstnamestyle` or `\lastnamestyle`. A bare `\renewcommand*` on an undefined command errors. Declaring no-op stubs with `\providecommand*` first makes the override safe everywhere: where the style does define the command, the `\renewcommand*` takes effect as intended; where it does not, the stub is simply never called and the style's own colouring applies.
+
+**2. `! LaTeX Error: Option clash for package hyperref.`**
+moderncv loads hyperref itself at `\AtEndPreamble` (see `moderncv.cls`), so `\usepackage{hyperref}` in the CV preamble is a second, conflicting load. Two consequences follow, and both matter:
+
+- Link colours cannot be set with `\hypersetup` in the preamble, because hyperref is not loaded yet and `\hypersetup` is still undefined. Hand the colour options over with `\PassOptionsToPackage{...}{hyperref}` instead; they are applied when moderncv performs the load.
+- Deferring the *colour* options to `\AtBeginDocument{\hypersetup{...}}` does **not** work - links silently render black. Only metadata that moderncv sets itself (such as `pdftitle`, which moderncv derives from the name) can be overridden that way.
+
+Note that `\usepackage{needspace}` **is** required, since the page-break fixes below depend on it.
 
 ### Color overrides
 
@@ -188,6 +202,8 @@ Include `\usepackage{needspace}` in the preamble.
 
 **Caveat - use `\needspace` before entries, never before `\section` headings.** A section-level `\needspace` pushes the entire section (heading plus content) to the next page whenever the request does not fit, stranding empty space above and typically *adding* a page instead of saving one. Apply it only to the individual `\cventry` that actually orphans, and only after a compile shows the orphan.
 
+**The one exception:** a `\section` heading that lands as the *last thing on a page*, with all of its entries on the next one. Nothing follows it, so there is no space to strand, and `\needspace{6\baselineskip}` before the heading simply moves it down to join its content. `cv/main_example.tex` uses this before `\section{Education}`. Confirm from a compiled PDF that the heading really is orphaned before reaching for it.
+
 **Problem: one trailing section spills to page 3 (e.g., References alone on page 3)**
 Add `\enlargethispage{2-3\baselineskip}` before a late section (e.g., before `\section{Honors and Awards}`) to stretch page 2 by a few lines. This is the standard LaTeX rescue for near-miss overflows.
 
@@ -212,6 +228,7 @@ What to check in the extraction:
 - **Contact details as literal text.** The stock template's fontawesome contact icons extract as glyph names (`MOBILE-ALT`, `Envelope`) - harmless noise, because the actual address and number are printed beside them. The failure mode is a contact detail carried *only* by an icon or a hyperlink (like the `LinkedIn` link text, whose URL is not in the text layer): invisible to an ATS. The email address must always appear as printed text.
 - **No garbled output.** `(cid:NNN)` markers or `�` characters mean a font is embedded without a Unicode mapping - an ATS sees the same garbage. This shows up with unusual fonts in custom templates, not with the stock moderncv setup under lualatex.
 - **Reading order.** The stock banking style is single-column, so extraction order matches visual order. Custom templates (via `/add-template`) with sidebars or multi-column layouts can interleave unrelated lines; if extraction order is scrambled, the user is trading ATS compatibility for looks and should be told.
+- **Hyphenated compounds break keyword matching (critical for German).** LaTeX hyphenates at line ends, and the break lands in the **text layer**: `Risikomanagement` extracts as `Risikomanage-` + `ment`, `medienbruchbehaftet` as `medi-` + `enbruchbehaftet`. The rendered page looks perfect while the ATS sees no match at all. German compounds are long, so this hits constantly on German CVs and almost never on English ones. Whenever a keyword you believe you covered reports as missing, grep the extraction for its first few characters before concluding anything - the usual cause is hyphenation, not an actual omission. Fix with `\mbox{Risikomanagement}` (never breaks) or by placing a discretionary hyphen at a harmless point, `medienbruch\-behaftet`. Then re-extract and confirm.
 - **Keyword coverage.** Match the posting's required/preferred terms against the extracted text, in the posting's language. Prefer the posting's exact term over a synonym when it is truthfully applicable - ATS matching is often literal. Never add a keyword the profile does not support.
 
 ## Page Budget - Hard 2-Page Limit

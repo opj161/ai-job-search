@@ -1,8 +1,14 @@
-%% Example CV - [YOUR_NAME]
+%% Master CV - Jérôme Oppliger
 %% Comprehensive overview of all competencies, experience, and achievements.
-%% Use as a master reference when tailoring role-specific CVs.
+%% Use as a master reference when tailoring role-specific CVs (cv/main_<company>_<role>.tex).
 %%
-%% SETUP: Run /setup to populate this with your actual information.
+%% This master runs long on purpose: it holds everything, so targeted CVs are made by
+%% CUTTING from here, not by inventing. Targeted CVs must compile to exactly 2 pages.
+%% See 05-cv-templates.md for the relevance-weighted cutting rules.
+%%
+%% CV language: decided per posting. This master is in English; translate section
+%% headings AND the References line when producing a German CV (see 05-cv-templates.md).
+%%
 %% Compile with: lualatex main_example.tex
 %% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
 
@@ -13,29 +19,37 @@
 % Force both first and last name AND section headings to render in moderncv
 % blue (color1). Default banking on lualatex+MiKTeX leaves these black, which
 % looks inconsistent with the rest of the blue accent scheme.
+%
+% \providecommand first: some moderncv versions (banking via moderncvheadiii on
+% TeX Live) never define \firstnamestyle/\lastnamestyle, and a bare \renewcommand
+% then errors with "Command \firstnamestyle undefined". Providing a no-op stub
+% makes the override safe on every install; where the style does not use the
+% command, the stub is simply never called.
+\providecommand*{\firstnamestyle}[1]{#1}
+\providecommand*{\lastnamestyle}[1]{#1}
+\providecommand*{\sectionstyle}[1]{#1}
 \renewcommand*{\firstnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
 \renewcommand*{\lastnamestyle}[1]{{\fontsize{34}{36}\bfseries\upshape\color{color1}#1}}
 \renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
 
 \usepackage[utf8]{inputenc}
-\usepackage{hyperref}
-\hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    filecolor=magenta,
-    urlcolor=blue,
-    pdftitle={[YOUR_NAME] - CV},
-    pdfpagemode=FullScreen,
-}
+\usepackage{needspace}
+% Hyperref handling. Do NOT \usepackage{hyperref} here: moderncv loads it itself
+% at \AtEndPreamble, so a second load raises "Option clash for package hyperref".
+% Link colours must therefore be handed over with \PassOptionsToPackage (applied
+% when moderncv loads the package), while metadata that moderncv sets itself can
+% be overridden afterwards with \AtBeginDocument{\hypersetup{...}}.
+\PassOptionsToPackage{colorlinks=true,linkcolor=blue,filecolor=magenta,urlcolor=blue}{hyperref}
+\AtBeginDocument{\hypersetup{pdftitle={Jérôme Oppliger - CV}}}
 \usepackage[scale=0.80]{geometry}
 \usepackage{import}
 
 % personal data
-\name{[First]}{[Last]}
-\address{[Your Address, City, Country]}{}{}
-\phone[mobile]{[+XX XXXXXXXXXX]}
-\email{[your.email@example.com]}
-\extrainfo{\href{[https://linkedin.com/in/your-profile]}{LinkedIn}, \href{[https://github.com/your-username]}{GitHub}}
+\name{Jérôme}{Oppliger}
+\address{Zürich, Switzerland}{}{}
+\phone[mobile]{+41 79 587 08 67}
+\email{jerome.oppliger@outlook.com}
+\extrainfo{\href{https://www.linkedin.com/in/jerome-oppliger}{LinkedIn}}
 
 \begin{document}
 
@@ -43,10 +57,11 @@
 
 % ============================================================
 %     PROFILE STATEMENT
+%     Swap for the role-appropriate variant from 05-cv-templates.md.
 % ============================================================
 
 \vspace{6pt}
-\small{[Write a 3-5 line profile statement tailored to the role you're applying for. Focus on what makes you uniquely qualified. Example: "Data scientist with a PhD in [field] and X years of industry experience. Combines deep domain expertise in [domain] with strong applied machine learning and Python development skills. Experienced in developing end-to-end ML pipelines, from data ingestion to stakeholder-facing dashboards."]}
+\small{ETH Zürich MSc with a cross-domain profile spanning AI and digital transformation, IT systems leadership, and sustainability strategy. Currently leads IT systems and digital transformation at IKAMED Institute AG, including AI-tool introduction, a server migration, and privacy-conscious website modernization, alongside a freelance e-commerce and AI-integration project. Earlier work covered sustainability strategy, corporate carbon accounting, and climate-policy analysis for WWF Switzerland, the City of Zürich, and Switzerland's largest concert and festival organizer. Combines hands-on delivery (Python, agentic AI systems, Claude Code, Docker, CI/CD) with the analytical rigor of a research background and the coordination skills to land projects across departments.}
 
 % ============================================================
 %     CORE COMPETENCIES
@@ -56,15 +71,19 @@
 \vspace{1pt}
 \begin{itemize}
 
-\item \textbf{[Skill Category 1]}: [Specific skills, frameworks, tools. Be concrete.]
+\item \textbf{AI \& Automation}: Generative and agentic AI systems, multi-agent frameworks (CrewAI), retrieval-augmented generation (RAG), prompt engineering, Model Context Protocol (MCP) integrations, agentic coding with Claude Code, human-in-the-loop workflows. AI opportunity analysis, use-case prioritization, tool governance, and privacy-conscious/on-premise deployment.
 
-\item \textbf{[Skill Category 2]}: [Specific skills, frameworks, tools.]
+\item \textbf{Programming \& Data Analysis}: Python (incl. FastAPI), R, SQL, Java. Statistical, quantitative, and geospatial analysis; SPSS; evidence-based recommendations from messy data.
 
-\item \textbf{[Skill Category 3]}: [Specific skills, frameworks, tools.]
+\item \textbf{Web \& Software Development}: Next.js, React, TypeScript, PostgreSQL; API design and integration; WooCommerce e-commerce architecture, UI/UX, SEO; content-management systems, web crawling.
 
-\item \textbf{[Skill Category 4]}: [Domain expertise, methods, approaches.]
+\item \textbf{Infrastructure \& DevOps}: Docker, Linux, GitHub Actions, CI/CD; server migration and infrastructure modernization; data-privacy-conscious system design.
 
-\item \textbf{[Skill Category 5]}: [Tools, platforms, software.]
+\item \textbf{Sustainability \& ESG}: Sustainability strategy and monitoring systems; corporate carbon accounting (GHG Protocol, Scope 1--3, Corporate Carbon Footprint with myclimate); ESG management; climate and energy policy analysis; urban climate adaptation.
+
+\item \textbf{GIS \& Geospatial}: ArcGIS, QGIS. Geodata evaluation, land-cover analysis, urban heat-mitigation and spatial policy analysis.
+
+\item \textbf{Project Leadership \& Strategy}: End-to-end project ownership from concept to delivery; cross-departmental coordination; stakeholder management; translating business requirements into technical solutions; communication with technical and non-technical audiences.
 
 \end{itemize}
 
@@ -76,32 +95,106 @@
 \vspace{3pt}
 \begin{itemize}
 
-% --- Most Recent Role ---
-\item{\cventry{[YYYY--Present]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\needspace{5\baselineskip}
+\item{\cventry{2025--Present}{Projektleitung E-Commerce \& AI-Integration (Freelance)}{Marco Di Renzo Retail AG}{Zürich, Switzerland}{}{\vspace{1pt}
 \begin{itemize}
-    \item [Achievement or responsibility 1 - be specific, use numbers where possible]
-    \item [Achievement or responsibility 2]
-    \item [Achievement or responsibility 3]
-    \item [Achievement or responsibility 4]
+    \item \textbf{E-Commerce development}: end-to-end conception and delivery of a WooCommerce webshop, including UI/UX, technical architecture, and SEO, as the digital repositioning of a fashion brand.
+    \item \textbf{GenAI integration}: built a Virtual Fashion app with API integration for AI-based content generation.
+    \item \textbf{Cross-media campaigns}: designed large-format print advertising for public-transport placement.
 \end{itemize}}}
 
 \vspace{3pt}
 
-% --- Previous Role ---
-\item{\cventry{[YYYY--YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\needspace{5\baselineskip}
+\item{\cventry{2024--Present}{Leiter IT-Systeme \& Digitale Transformation}{IKAMED Institute AG}{Zürich, Switzerland}{}{\vspace{1pt}
 \begin{itemize}
-    \item [Achievement or responsibility 1]
-    \item [Achievement or responsibility 2]
-    \item [Achievement or responsibility 3]
+    \item \textbf{Digital transformation}: introduced AI tools for automation, internal communication, and data-driven decision-making at a leading educational institute.
+    \item \textbf{IT modernization}: executed a server migration and optimized the website for data privacy and usability.
+    \item \textbf{Project management}: strategic planning and introduction of sustainable technologies across the IT infrastructure.
+    \item Responsible for the modernization, ongoing development, and operation of the institute's entire IT infrastructure.
 \end{itemize}}}
 
 \vspace{3pt}
 
-% --- Earlier Role ---
-\item{\cventry{[YYYY--YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\needspace{5\baselineskip}
+\item{\cventry{2022--2023}{Sustainability Manager}{Gadget Entertainment Group AG}{Zürich, Switzerland}{}{\vspace{1pt}
 \begin{itemize}
-    \item [Achievement or responsibility 1]
-    \item [Achievement or responsibility 2]
+    \item \textbf{Sustainability strategy}: developed the ``Green Gadget'' strategy for Switzerland's largest concert and festival organizer, including a monitoring system enabling analysis, target-setting, and supporting materials.
+    \item \textbf{CO\textsubscript{2} accounting}: designed and implemented data-collection methods to establish the Corporate Carbon Footprint in cooperation with myclimate.
+    \item \textbf{Stakeholder management}: built and maintained industry relationships through workshops, conferences, and strategic partnerships.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2022}{Governance, Policy \& Advocacy}{WWF Schweiz}{Zürich, Switzerland}{}{\vspace{1pt}
+\begin{itemize}
+    \item \textbf{Voting-behaviour analysis}: studied municipal-level voting patterns to interpret the divergence between the CO\textsubscript{2} initiatives and the energy laws.
+    \item \textbf{Impact analysis}: statistical analysis (SPSS, R, Python, GIS) of the effect of cantonal energy laws on heating-system replacement.
+    \item \textbf{Policy advocacy}: authored strategic position papers as the evidence base for WWF's political work and communications.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2020--2021}{Umweltpolitik, Praktikum}{Stadt Zürich, Umwelt- und Gesundheitsschutz}{Zürich, Switzerland}{}{\vspace{1pt}
+\begin{itemize}
+    \item \textbf{Environmental report project lead}: led the content and design overhaul in coordination with 12 municipal departments, delivered as a microsite.
+    \item \textbf{Heat-mitigation analysis}: evaluated geodata and land-cover methods, conducted GIS analyses for urban climate adaptation.
+    \item \textbf{Climate-adaptation strategy}: developed strategic foundations by comparing municipal climate strategies and evaluating adaptation surveys.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2018}{Erstautor wissenschaftliche Publikation}{Eidg. Forschungsanstalt WSL}{Birmensdorf, Switzerland}{}{\vspace{1pt}
+\begin{itemize}
+    \item First-author statistical analysis of usage patterns and influencing factors, developing evidence-based strategies for sustainable forest use by adolescents. Published in the \emph{Journal of Outdoor Recreation and Tourism}.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{5\baselineskip}
+\item{\cventry{2017}{Zivildienst Kommunikationsteam}{Biovision}{Zürich, Switzerland}{}{\vspace{1pt}
+\begin{itemize}
+    \item Maintained website and social-media channels for a Swiss NGO specializing in sustainable development projects, and contributed to communication strategies and content.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{4\baselineskip}
+\item{\cventry{2013--2017}{Regulatory Assistant}{MEDA Pharma}{Wangen-Brüttisellen, Switzerland}{}{\vspace{1pt}
+\begin{itemize}
+    \item Regulatory support alongside studies at ETH Zürich.
+\end{itemize}}}
+
+\end{itemize}
+
+% Further early roles, kept here for reference; usually cut from targeted CVs:
+% 2020 Unterschriftenbeglaubigung, E.R.M. & P. AG, Zürich
+% 2015 Praktikant NETZ Natur, SRF - Schweizer Radio und Fernsehen, Zürich
+% 2009-2012 Zivildienst placements: Playground Education (Zürich), Pigna (Kloten), GFZ Kindertagesstätte (Zürich)
+
+% ============================================================
+%     VOLUNTEER & INDEPENDENT WORK
+% ============================================================
+
+\section{Volunteer \& Independent Work}
+\vspace{1pt}
+\begin{itemize}
+
+\needspace{4\baselineskip}
+\item{\cventry{2015--Present}{Co-founder \& Board Member}{\href{https://civilreaction.ch}{Civil Reaction}}{Zürich, Switzerland}{}{\vspace{1pt}
+\begin{itemize}
+    \item Co-founded and helps lead a nonprofit supporting social projects: conception and delivery of funding projects, technical maintenance of the organization's website, and long-term strategic direction.
+\end{itemize}}}
+
+\vspace{3pt}
+
+\needspace{4\baselineskip}
+\item{\cventry{2006--2017}{Stufenleiter (Section Leader)}{Pfadi Abteilung Werdegg}{Zürich, Switzerland}{}{\vspace{1pt}
+\begin{itemize}
+    \item Assistant leader, then section leader of the youngest age group; completed all J+S (Jugend+Sport) leader courses. Long-term responsibility for programme planning, group safety, and leading other volunteer leaders.
 \end{itemize}}}
 
 \end{itemize}
@@ -110,18 +203,25 @@
 %     EDUCATION
 % ============================================================
 
+% Keep the Education heading with its first entry. 05-cv-templates.md warns against
+% \needspace before a \section, because it can strand blank space above the heading.
+% That caveat does not apply here: page 2 is already full, so the only effect is to
+% move an otherwise orphaned heading down to page 3. Re-check after editing content above.
+\needspace{6\baselineskip}
 \section{Education}
 \vspace{1pt}
 \begin{itemize}
 
-\item{\cventry{[YYYY--YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
-Thesis: ``[Thesis Title].'' [Brief description of research focus.]
+\needspace{4\baselineskip}
+\item{\cventry{2015--2017}{Master of Science ETH in Umweltnaturwissenschaften}{ETH Zürich}{Zürich, Switzerland}{}{\vspace{1pt}
+Specialisation: Umweltsysteme und Politikanalyse (Environmental Systems and Policy). Thesis: ``Einflüsse auf das Waldbesuchsverhalten Schweizer Jugendlicher'' (grade 5.75).
 }}
 
 \vspace{3pt}
 
-\item{\cventry{[YYYY--YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
-[Brief description or key topics.]
+\needspace{4\baselineskip}
+\item{\cventry{2010--2015}{Bachelor of Science ETH in Umweltnaturwissenschaften}{ETH Zürich}{Zürich, Switzerland}{}{\vspace{1pt}
+Major: Human-Environment Systems \& Economics. Thesis: ``Gerechte Verteilung von knappen medizinischen Dienstleistungen und Gütern'' (grade 5.5).
 }}
 
 \end{itemize}
@@ -133,27 +233,17 @@ Thesis: ``[Thesis Title].'' [Brief description of research focus.]
 \section{Languages}
 \vspace{1pt}
 \begin{itemize}
-\item [Language 1] (native), [Language 2] (fluent), [Language 3] (intermediate).
+\item German (native), English (business fluent), French (fluent).
 \end{itemize}
 
 % ============================================================
-%     PUBLICATIONS (optional)
+%     PUBLICATIONS
 % ============================================================
 
 \section{Publications}
 \vspace{1pt}
 \begin{itemize}
-\item [Author(s)] ([Year]). [Title]. [Journal/Conference]. \href{[DOI_URL]}{DOI link}
-\end{itemize}
-
-% ============================================================
-%     HONORS AND AWARDS (optional)
-% ============================================================
-
-\section{Honors and Awards}
-\vspace{1pt}
-\begin{itemize}
-\item{\textbf{[Award Name]} -- [Event/Organization] ([Year]).}
+\item Oppliger, J., Lieberherr, E., \& Hegetschweiler, K. T. (2019). Factors influencing teenagers' recreational forest use in a densely-populated region in Switzerland. \emph{Journal of Outdoor Recreation and Tourism}, 27, 100225. \href{https://doi.org/10.1016/j.jort.2019.100225}{DOI: 10.1016/j.jort.2019.100225}
 \end{itemize}
 
 % ============================================================

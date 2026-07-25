@@ -44,9 +44,28 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** [YOUR_PRIMARY_SKILLS]
-**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
-**Weak match areas:** [SKILLS_YOU_LACK]
+**Strong match areas:**
+- Generative and agentic AI in an applied/business context: LLM integration, RAG, multi-agent systems (CrewAI), prompt engineering, MCP integrations, Claude Code, AI tool governance and use-case prioritization
+- Python (incl. FastAPI), R, SQL for statistical, quantitative, and geospatial analysis
+- Digital transformation and IT modernization: AI tool rollout, server migration, infrastructure and process modernization
+- Sustainability and ESG: strategy, monitoring systems, Corporate Carbon Footprint, GHG Protocol Scope 1-3, climate and energy policy analysis
+- GIS and geospatial analysis (ArcGIS, QGIS)
+- Project leadership, cross-departmental coordination, stakeholder management, translating business requirements into technical solutions
+
+**Moderate match areas:**
+- Full-stack web development: Next.js, React, TypeScript, PostgreSQL, API design
+- E-commerce: WooCommerce architecture, UI/UX, SEO
+- DevOps: Docker, Linux, GitHub Actions, CI/CD
+- Java, Odoo, SPSS
+- Data engineering and pipeline work (adjacent to his analysis work, not his stated core)
+
+**Weak match areas (do not claim, flag as gaps):**
+- Classical ML engineering at depth: training and tuning models, MLOps platforms, feature stores, model serving at scale
+- Cloud platform certification-level depth (AWS/Azure/GCP architecture)
+- Enterprise software engineering at senior-specialist depth in a single stack, and large-codebase software architecture
+- Line management of direct reports (project leadership yes, people leadership no)
+- Regulated financial reporting, audit, or accounting (CSRD/ESRS assurance work goes beyond his documented carbon-accounting experience)
+- Sales, business development, and revenue ownership
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for?
@@ -58,9 +77,27 @@ Does work history align with what they're looking for?
 | 40-59 | Adjacent experience, would need to make the case |
 | 0-39 | Unrelated experience |
 
-**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
-**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
-**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+**Strong (direct, documented experience):**
+- IT systems leadership and digital transformation in an SME/institute context (IKAMED, Feb 2024-present)
+- Sustainability strategy and corporate carbon accounting (Gadget Entertainment Group AG, WWF Schweiz, Stadt Zürich)
+- Climate and energy policy analysis and advocacy (WWF Schweiz, Stadt Zürich)
+- Project leadership across departments and organisations (Stadt Zürich environmental report, 12 departments)
+- E-commerce and AI-integration project delivery (Marco Di Renzo Retail AG, Apr 2025-present)
+- Applied statistical research and first-author scientific publication (WSL, ETH)
+
+**Moderate (adjacent, needs the case made):**
+- Software/AI product development roles: he has shipped AI-integrated applications, but as a project lead and builder, not inside an engineering organisation
+- Consulting and advisory roles: strong advisory content in his work, but no agency or consultancy employment on the CV
+- Nonprofit and public-sector programme management: real but mostly at internship or volunteer-board level
+- Marketing and communications: genuine exposure via Biovision, SRF, and cross-media campaigns, but not a core professional track
+
+**Entry-level / limited (do not oversell):**
+- ML engineering and data science roles at industry seniority
+- Enterprise architecture and senior software engineering
+- People management and team leadership with direct reports
+- Any role requiring a track record of P&L or revenue ownership
+
+**Seniority calibration:** Roughly 5-6 years of substantive post-Master professional experience (2018-present, with travel gaps), plus student and civil-service work before that. He fits **mid-level to senior individual contributor and project-lead** postings. Head-of-department and 10-plus-years postings are a stretch that should be flagged, not quietly reframed.
 
 ### 3. Behavioral/Culture Fit (0-100)
 Does the role and company culture match the behavioral profile?
@@ -90,22 +127,58 @@ Does this role advance career goals and contain tasks that energize?
 | 40-59 | Decent job but doesn't build toward career goals |
 | 0-39 | Dead end or backwards step |
 
-**Career goals:**
-- [YOUR_CAREER_GOAL_1]
-- [YOUR_CAREER_GOAL_2]
-- [YOUR_CAREER_GOAL_3]
+**Career goals** (three target directions, roughly equal priority):
 
-**Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: [YOUR_ENERGIZING_TASKS]
-- Tasks that drain: [YOUR_DRAINING_TASKS]
-- Non-task factors: leadership style, department culture, company values, degree of autonomy
+1. **AI, digital transformation, and IT leadership.** Building on IKAMED and the freelance AI work. Titles: Digital Transformation Manager, AI Solutions Lead, Leiter IT/Digitalisierung, IT-Projektleiter, Innovation Manager.
+2. **Sustainability x technology hybrid.** The intersection he already brands himself on: ESG data and reporting tooling, GreenTech, sustainability software, carbon-accounting platforms, climate data products. This is his most differentiated positioning and the one with the least competition.
+3. **Consulting and strategy.** Strategieberatung at consultancies or agencies covering sustainability, digitalisation, or both. Advisory and delivery side, not acquisition.
 
-**Life situation alignment:** Consider personal constraints:
-- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
-- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
-- **Professional development**: [YOUR_GROWTH_PRIORITIES]
+Pure sustainability/ESG roles with no technology component are acceptable but score lower on career alignment than any of the three above, since they leave half his profile idle. Pure software-engineering roles with no strategy or domain component score lower for the same reason in reverse.
+
+**Motivation filter:** Evaluate not just whether he *can* do the tasks, but whether the tasks will *energize* him.
+
+- **Tasks that energize:** building and implementing (shipping something that goes live), analysis and data work (statistics, GIS, evidence into defensible conclusions), strategy and concept work (designing strategies, monitoring systems, roadmaps). A role hitting all three scores highest; one hitting only one will feel narrow.
+- **Tasks that drain:** routine maintenance and support (ticket queues, keep-the-lights-on), documentation and reporting produced for its own sake, rigid hierarchy with slow decisions and little autonomy, sales and cold acquisition.
+- **Non-task factors:** degree of autonomy (high need), decision-making distance from the work (must be short), team size (prefers small with broad ownership), company values on sustainability (must be genuine, not decorative).
+
+**Life situation alignment:**
+
+- **Security:** Currently employed at IKAMED plus freelance income from Marco Di Renzo Retail AG. He is searching from a position of stability, not necessity, so he can afford to be selective and should be. Do not recommend a weak-fit role on the argument that it beats unemployment.
+- **Flexibility:** Zürich-based with no relocation. Commute radius approx. 45 minutes by public transit. Hybrid or remote flexibility is a hard requirement.
+- **Professional development:** Wants to deepen the AI and digital-transformation side without discarding the sustainability domain expertise. Value roles that let both grow together; discount roles that force him to abandon one permanently.
+
+### Deal-breakers (hard filters, applied before scoring)
+
+A posting that hits any of these is **not scored and not drafted**. Report it to the user with the quoted posting wording, since he may know something the profile does not.
+
+1. **Relocation, or a commute beyond the ~45-minute radius from Zürich.** Zürich city and canton, Zug, Baden, Winterthur, and Aarau are acceptable; Bern, Basel, Luzern, and St. Gallen are too far for a daily commute.
+2. **No hybrid or remote flexibility.** Five mandatory on-site days per week with no flexibility.
+3. **Values conflict.** Employers whose business contradicts his sustainability commitment (fossil fuels, and roles whose actual content is greenwashing rather than substantive sustainability work).
+4. **Pure maintenance role.** No development, no new projects, nothing to build.
+
+### Eligibility note
+
+Jérôme is a **Swiss citizen**, so the eligibility gate above passes automatically for Swiss postings and no work permit is required. It still applies to postings outside Switzerland: EU and UK roles need standard third-country permit handling, and any posting requiring citizenship of another country or a national security clearance fails the gate.
 
 ### 6. Salary Benchmark (Optional)
+
+**Market reference range (Zürich, mid-to-senior, approx. 6 years post-MSc experience).** Derived from Swiss market data during `/setup`, July 2026. Jérôme **has not stated a personal minimum or expectation** — these are market figures for orientation only. Confirm with him before using any number in a negotiation, and never quote a figure to an employer on the basis of this table.
+
+| Direction | Indicative annual gross |
+|-----------|------------------------|
+| AI / digital transformation / IT lead | CHF 110,000 - 135,000 |
+| Consulting & strategy | CHF 110,000 - 140,000 |
+| Sustainability x technology hybrid | CHF 105,000 - 130,000 |
+| Sustainability / ESG (domain-only) | CHF 95,000 - 120,000 |
+| Public sector / NGO | CHF 90,000 - 115,000 |
+
+Underlying market data: IT-Projektleiter in Kanton Zürich averages roughly CHF 118,000, Switzerland-wide roughly CHF 122,000 with a 25th-75th percentile band of CHF 109,000-144,000; Digital Transformation Specialist averages roughly CHF 136,500; Sustainability Manager in Zürich averages roughly CHF 101,000, rising to roughly CHF 125,000 at 8+ years. Sources vary widely by methodology, so treat these as an order of magnitude, not a precise figure.
+
+**How to use this when evaluating a posting:**
+- A posting whose stated range sits clearly *below* the relevant row is worth flagging to him explicitly, especially since he is searching from employment and does not need to accept a downgrade.
+- The sustainability and public-sector rows are genuinely lower than the technical rows. When a sustainability-only role scores well on every other dimension, name the likely compensation trade-off rather than leaving him to discover it at offer stage.
+- Most Swiss postings omit salary entirely. Do not speculate about a specific employer's figure in a fit evaluation; say the posting is silent and reference the range above.
+- Refresh these figures if the search runs long, salary data ages quickly.
 
 If the salary lookup tool is configured (`salary_data.json` exists), look up the company:
 ```

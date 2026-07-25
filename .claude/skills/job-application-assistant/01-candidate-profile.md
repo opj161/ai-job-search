@@ -8,22 +8,33 @@ framework_version: 1.0.0
 <!-- After running /setup, all sections will be filled with your actual information -->
 
 ## Identity
-- **Name:** Jérôme Oppliger
+- **Name:** Jérôme Oppliger (full legal name per ETH diplomas: **Jérôme Yves Oppliger**, born 21 August 1990)
+- **Professional headline:** Strategischer Experte für nachhaltige Entwicklung und digitale Innovation
 - **Location:** Zürich, Switzerland
+- **Citizenship:** Swiss (Heimatort: Röthenbach im Emmental, BE, per ETH diplomas). No work-permit gate in CH/EFTA; EU roles require standard permit handling.
 - **Phone:** +41 79 587 08 67
-- **Email:** jerome.oppliger@outlook.com
+- **Email:** jerome.oppliger@outlook.com (primary, used on CV and cover letters). Secondary: j_oppliger@hotmail.com (listed on LinkedIn).
 - **LinkedIn:** https://www.linkedin.com/in/jerome-oppliger
 - **GitHub:** None
 - **Languages:** German (native), English (business fluent), French (fluent)
+- **CV language:** Decide per posting - write the CV in the posting's language (German for German-language postings, English for English-language ones). Cover letters always match the posting's language.
 - **Status:** Actively job-seeking (currently employed as IT Systems Lead at IKAMED Institute AG, Feb 2024-present, and freelance E-Commerce/AI consultant at Marco Di Renzo Retail AG, Apr 2025-present)
-- **Constraints:** [YOUR_COMMUTE_OR_LOCATION_CONSTRAINTS] <!-- TODO: follow-up needed -->
+- **Constraints:** Zürich-based, no relocation. Commute radius approx. 45 minutes by public transit: Zürich city and canton, Zug, Baden, Winterthur, Aarau are acceptable; Bern, Basel, Luzern and St. Gallen are too far as a daily commute. Hybrid or remote flexibility required.
 
 ## Education
 
+Studied at ETH Zürich 2010-2017 (Bachelor and Master, continuous).
+
 | Degree | Period | Institution | Key Topics |
 |--------|--------|-------------|------------|
-| MSc Environmental Systems and Policy (Umweltnaturwissenschaften) | grad. 2017 | ETH Zürich | Environmental systems, policy analysis. Thesis: "Einflüsse auf das Waldbesuchsverhalten Schweizer Jugendlicher" (grade 5.75) |
-| BSc Human-Environment Systems & Economics (Umweltnaturwissenschaften) | grad. 2015 | ETH Zürich | Human-environment systems, economics. Thesis: "Gerechte Verteilung von knappen medizinischen Dienstleistungen und Gütern" (grade 5.5) |
+| MSc Environmental Systems and Policy (Umweltnaturwissenschaften) | conferred 3 Oct 2017 | ETH Zürich | Environmental systems, policy analysis. Thesis: "Einflüsse auf das Waldbesuchsverhalten Schweizer Jugendlicher" (grade 5.75) |
+| BSc Human-Environment Systems & Economics (Umweltnaturwissenschaften) | conferred 24 Aug 2015 | ETH Zürich | Human-environment systems, economics. Thesis: "Gerechte Verteilung von knappen medizinischen Dienstleistungen und Gütern" (grade 5.5) |
+
+**Official degree titles as printed on the diplomas** (use these verbatim on German-language CVs and wherever an employer asks for the formal title):
+- *Master of Science ETH in Umweltnaturwissenschaften*, Vertiefung in Umweltsysteme und Politikanalyse (ETH Zürich, 3 October 2017)
+- *Bachelor of Science ETH in Umweltnaturwissenschaften* (ETH Zürich, 24 August 2015)
+
+Note the specialisation naming: the diploma says *Umweltsysteme und Politikanalyse*; "Environmental Systems and Policy" is the standard English rendering ETH itself uses. The Bachelor diploma carries no specialisation line, so "Human-Environment Systems & Economics" describes the major, not a printed diploma title. Do not present it as one.
 
 ## Professional Experience
 
@@ -79,11 +90,17 @@ Wangen-Brüttisellen
 Zürich
 
 ### Additional Early Experience
-- Various civil-service (Zivildienst) placements in childcare and disability support, 2009-2012
+Civil-service (Zivildienst) placements in childcare and disability support:
+- **Kindertagesstätte Playground Education**, Zürich (Mar 2012 - Jun 2012)
+- **Pigna, Raum für Menschen mit Behinderung**, Kloten (Feb 2010 - Aug 2010)
+- **GFZ Kindertagesstätte**, Zürich (Sep 2009 - Nov 2009)
+
+### Career Breaks / Travel
+Several extended trips taken between roles, including Southeast Asia, North and Central America, and Europe. This accounts for the gaps between employment periods; frame matter-of-factly as deliberate breaks between roles rather than unexplained gaps (see the employment-gap guidance in `05-cv-templates.md`).
 
 ## Independent Projects
 <!-- Projects outside of employment: freelance, open source, personal -->
-- **Civil Reaction** (civilreaction.ch): Co-founder and board member (2015-present), Zürich. Nonprofit supporting social projects: conception and delivery of funding projects, technical maintenance of the organization's website, and strategic direction.
+- **Civil Reaction** (civilreaction.ch): Co-founder and board member (Sep 2015-present, 10+ years), Zürich. Nonprofit supporting social projects: conception and delivery of funding projects, technical maintenance of the organization's website, and strategic direction.
 - **Scout Leadership** (Scout group Werdegg, 2006-2017): Assistant leader, then section leader of the first age section; completed all J+S leader training. Long-term youth leadership, planning, and group responsibility.
 
 ## Technical Skills
@@ -130,9 +147,15 @@ Zürich
 1. Oppliger, J., Lieberherr, E., & Hegetschweiler, K. T. (2019). Factors influencing teenagers' recreational forest use in a densely-populated region in Switzerland. Journal of Outdoor Recreation and Tourism, 27, 100225. https://doi.org/10.1016/j.jort.2019.100225
 
 ## Awards
-- [AWARD] - [EVENT] ([YEAR]) <!-- TODO: none found in source documents; add if applicable -->
+None recorded. No awards, hackathons, or competition results appear in the source documents. Do not add an Awards section to a CV unless one is added here first.
+
+## Certifications
+- **J+S-Leiterkurse** (Jugend+Sport leader courses, Swiss federal youth-sport programme), completed during Pfadi leadership, 2006-2017
+
+No professional or online certifications recorded. This is the clearest credential gap on the AI and IT side, where the profile is evidenced by delivery rather than by certificates. Worth noting if a posting makes certification a hard requirement.
 
 ## References
-- [NAME], [TITLE], [COMPANY] ([EMAIL], [PHONE]) <!-- TODO: none found in source documents; add if applicable -->
 
-More references available upon request.
+**Decision (July 2026): CVs state "Available upon request."** Named referees are deliberately omitted. Jérôme's available references are from older roles and are not current enough to name on a targeted CV, so the standard line is used instead.
+
+Do not list named referees on a CV or cover letter unless he supplies current ones. If an employer asks for references directly, that is a normal request to pass to him rather than something to answer from this file. Adding reference letters to `documents/references/` and re-running `/setup` would pull in quotable competency language.
