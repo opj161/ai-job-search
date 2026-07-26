@@ -61,7 +61,7 @@ The framework encodes career guidance best practices, including structured evalu
 
 ## Prerequisites
 
-- [Claude Code](https://claude.com/claude-code) (CLI). Using a different agent tool (Codex, Antigravity, Gemini CLI)? Start at [`AGENTS.md`](AGENTS.md) - the portal search skills work there out of the box, and [community forks](https://github.com/MadsLorentzen/ai-job-search/discussions/78) adapt the full workflow.
+- [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex/cli). This fork exposes the canonical Claude workflows to Codex through thin repository skills; see [`AGENTS.md`](AGENTS.md) for the single-source-of-truth rules.
 - Python 3.10+
 - [Bun](https://bun.sh) (for job search CLI tools)
 - LaTeX distribution with `lualatex` and `xelatex`: [TeX Live](https://tug.org/texlive/), [MacTeX](https://tug.org/mactex/), [TinyTeX](https://yihui.org/tinytex/), or [MiKTeX](https://miktex.org/). The CV compiles with `lualatex` (pdflatex often fails on modern MiKTeX installs with `fontawesome5` font-expansion errors); the cover letter compiles with `xelatex` because `cover.cls` requires `fontspec`. If using a minimal TeX install such as TinyTeX or BasicTeX, install the extra packages listed in [SETUP.md](SETUP.md#minimal-tex-install-tinytexbasictex).
@@ -107,7 +107,19 @@ claude
 /setup
 ```
 
+Or with Codex:
+
+```bash
+codex
+# Then inside Codex:
+$setup
+```
+
 `/setup` offers three paths: read your `documents/` folder if you have one populated (CV PDF, LinkedIn export, diplomas, reference letters, past applications), import a single CV pasted in chat, or walk through an interview. It auto-detects what you have and asks. Documents-folder mode is idempotent and safe to re-run as you add more material; see `documents/README.md` for the layout.
+
+The examples below use Claude Code's `/command` spelling. In Codex, invoke the
+same workflow as `$command` (for example, `$scrape` or `$apply <url>`). Use
+`/skills` to inspect the adapters Codex discovered.
 
 ### 4. Search for jobs
 
@@ -182,13 +194,17 @@ ai-job-search/
 │   │   ├── job-scraper/               # Job search orchestration
 │   │   └── upskill/                   # /upskill skill gap analysis and learning plan
 │   └── settings.json                  # Claude Code permissions (shared, scoped)
-├── .agents/skills/                    # Job portal CLI tools
-│   ├── jobbank-search/                # Akademikernes Jobbank (Denmark)
-│   ├── jobdanmark-search/             # Jobdanmark.dk (Denmark)
-│   ├── jobindex-search/               # Jobindex.dk (Denmark)
-│   ├── jobnet-search/                 # Jobnet.dk (Denmark, government portal)
-│   ├── linkedin-search/               # LinkedIn public job listings (country-agnostic)
-│   └── freehire-search/               # freehire.me tech job aggregator (multi-market, REST API)
+├── .agents/
+│   ├── codex-workflows/               # Claude-to-Codex tool and invocation mapping
+│   └── skills/                        # Codex adapters + portable job portal tools
+│       ├── setup/                      # Codex adapter for the canonical /setup workflow
+│       ├── apply/                      # Codex adapter for the canonical /apply workflow
+│       ├── jobbank-search/             # Akademikernes Jobbank (Denmark)
+│       ├── jobdanmark-search/          # Jobdanmark.dk (Denmark)
+│       ├── jobindex-search/            # Jobindex.dk (Denmark)
+│       ├── jobnet-search/              # Jobnet.dk (Denmark, government portal)
+│       ├── linkedin-search/            # LinkedIn public job listings (country-agnostic)
+│       └── freehire-search/            # freehire.me tech job aggregator (multi-market, REST API)
 ├── cv/
 │   └── main_example.tex               # moderncv LaTeX template
 ├── cover_letters/

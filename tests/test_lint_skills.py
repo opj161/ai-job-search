@@ -32,8 +32,23 @@ class LinterRepoFixture(unittest.TestCase):
         (tools / "yaml.py").write_text(
             "class YAMLError(Exception):\n"
             "    pass\n\n"
-            "def safe_load(_text):\n"
-            "    return {'name': 'example', 'description': 'Example skill'}\n",
+            "def safe_load(text):\n"
+            "    data = {}\n"
+            "    parent = None\n"
+            "    for raw_line in text.splitlines():\n"
+            "        if not raw_line.strip() or ':' not in raw_line:\n"
+            "            continue\n"
+            "        key, value = raw_line.strip().split(':', 1)\n"
+            "        value = value.strip()\n"
+            "        if raw_line.startswith('  ') and parent:\n"
+            "            data[parent][key] = value\n"
+            "        elif value:\n"
+            "            data[key] = value\n"
+            "            parent = None\n"
+            "        else:\n"
+            "            data[key] = {}\n"
+            "            parent = key\n"
+            "    return data\n",
             encoding="utf-8",
         )
 
@@ -103,5 +118,68 @@ class SettingsShapeTests(LinterRepoFixture):
                 self.assertEqual(result.returncode, 1)
                 self.assertIn("expected permissions.allow to be a list", result.stdout)
                 self.assertNotIn("Traceback", result.stderr)
+
+
+class CodexWorkflowAdapterTests(LinterRepoFixture):
+    def setUp(self):
+        super().setUp()
+        workflow_docs = self.root / ".agents" / "codex-workflows"
+        workflow_docs.mkdir(parents=True)
+        (workflow_docs / "README.md").write_text(
+            "# Codex Workflow Compatibility\n",
+            encoding="utf-8",
+        )
+        self.write_adapter("setup", ".claude/commands/setup.md")
+
+    def write_adapter(self, name: str, canonical: str):
+        skill = self.root / ".agents" / "skills" / name / "SKILL.md"
+        skill.parent.mkdir(parents=True, exist_ok=True)
+        skill.write_text(
+            "---\n"
+            f"name: {name}\n"
+            f"description: Run {name} when the user requests it.\n"
+            "metadata:\n"
+            f"  source: {canonical}\n"
+            "---\n\n"
+            f"Canonical workflow: `{canonical}`\n",
+            encoding="utf-8",
+        )
+
+    def test_valid_adapter_passes(self):
+        result = run_linter(self.root)
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_broken_canonical_pointer_fails(self):
+        self.write_adapter("setup", ".claude/commands/missing.md")
+
+        result = run_linter(self.root)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("canonical workflow does not exist", result.stdout)
+        self.assertIn("no .agents/skills adapter points to .claude/commands/setup.md", result.stdout)
+
+    def test_new_claude_command_requires_an_adapter(self):
+        command = self.root / ".claude" / "commands" / "rank.md"
+        command.write_text("# /rank - Rank jobs\n", encoding="utf-8")
+
+        result = run_linter(self.root)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("no .agents/skills adapter points to .claude/commands/rank.md", result.stdout)
+
+    def test_adapter_name_must_match_directory(self):
+        skill = self.root / ".agents" / "skills" / "setup" / "SKILL.md"
+        skill.write_text(
+            skill.read_text(encoding="utf-8").replace("name: setup", "name: onboarding"),
+            encoding="utf-8",
+        )
+
+        result = run_linter(self.root)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("must match parent directory", result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,7 @@ Step-by-step instructions for getting the AI Job Search framework running.
 
 ## 1. Prerequisites
 
-### Claude Code
+### Claude Code or Codex
 
 Install Claude Code (Anthropic's CLI for Claude):
 
@@ -13,6 +13,10 @@ npm install -g @anthropic-ai/claude-code
 ```
 
 You'll need an Anthropic API key or a Claude Pro/Team subscription. See the [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code) for details.
+
+Alternatively, use [Codex](https://developers.openai.com/codex/cli). This
+repository includes Codex-compatible workflow adapters in `.agents/skills/`;
+Codex discovers them automatically when started anywhere inside the repository.
 
 ### Python
 
@@ -183,7 +187,7 @@ done
 
 For `linkedin-search` and `freehire-search` the install is optional: both have zero runtime dependencies and run with plain `bun`; `bun install` only pulls TypeScript dev types.
 
-If you're outside Denmark, you can generate an equivalent search skill for your local job board with `/add-portal` — it scaffolds the same CLI structure for any public portal and test-runs a live query before registering. See the "Job search tools" section in the README.
+If you're outside Denmark, you can generate an equivalent search skill for your local job board with `/add-portal` in Claude Code or `$add-portal` in Codex — it scaffolds the same CLI structure for any public portal and test-runs a live query before registering. See the "Job search tools" section in the README.
 
 ## 4. Run the setup interview
 
@@ -206,6 +210,24 @@ Claude will offer three paths:
 - **Path C (interview mode):** Answer structured interview questions section by section.
 
 All three paths produce the same result: fully populated profile files.
+
+With Codex, start it in the repository and invoke the matching skill:
+
+```bash
+codex
+```
+
+```text
+$setup
+```
+
+Use `/skills` to inspect the discovered repository skills. Codex uses `$` for
+explicit skill invocation; text and flags after the skill name are forwarded
+to the canonical Claude workflow, for example:
+
+```text
+$setup --section search
+```
 
 ### What gets populated
 
@@ -266,6 +288,16 @@ Claude will:
 4. Have a reviewer agent critique the drafts
 5. Revise and present the final output
 
+With Codex, use the same workflow through its skill adapter:
+
+```text
+$apply https://example.com/job/123
+```
+
+The other adapters follow the same naming: `$scrape`, `$rank`, `$interview`,
+`$outcome`, `$expand`, `$upskill`, `$gmail-sync`, `$notion-sync`,
+`$html-report`, `$add-template`, `$add-portal`, and `$reset`.
+
 ## 7. Compile your documents
 
 After `/apply` creates the LaTeX files:
@@ -282,7 +314,7 @@ Set-Location cv; lualatex main_<company>_<role>.tex; Set-Location ..
 Set-Location cover_letters; xelatex cover_<company>_<role>.tex; Set-Location ..
 ```
 
-These commands apply to the stock templates (moderncv CV, `cover.cls` cover letter). If you'd rather use your own LaTeX template, run `/add-template` — it captures the template's compile engine, fonts, style rules, and page limit, test-compiles it, and wires it into `/apply`. See the "LaTeX templates" section in the README.
+These commands apply to the stock templates (moderncv CV, `cover.cls` cover letter). If you'd rather use your own LaTeX template, run `/add-template` in Claude Code or `$add-template` in Codex — it captures the template's compile engine, fonts, style rules, and page limit, test-compiles it, and wires it into the application workflow. See the "LaTeX templates" section in the README.
 
 ## 8. Pulling upstream updates into your fork
 

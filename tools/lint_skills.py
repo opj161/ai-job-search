@@ -6,6 +6,8 @@ Run from anywhere: python tools/lint_skills.py
 Checks:
 - Every SKILL.md (.claude/skills/*, .agents/skills/*) has YAML frontmatter that
   parses, with non-empty `name` and `description` keys
+- Codex workflow adapters use portable names, point at existing canonical
+  `.claude` workflows, and cover every current Claude command
 - `allowed-tools` entries of the form `Bash(bun run <path> *)` point at files
   that exist (skill paths resolve relative to the repo root and to .agents/)
 - Every .claude/commands/*.md starts with a `# /<name>` title
@@ -26,6 +28,9 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 errors: list[str] = []
+SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+CANONICAL_WORKFLOW_RE = re.compile(r"^Canonical workflow: `([^`]+)`$", re.MULTILINE)
+CODEX_WORKFLOW_MARKER = ROOT / ".agents" / "codex-workflows" / "README.md"
 
 
 def rel(path: Path) -> str:
@@ -53,6 +58,37 @@ def check_skill(path: Path) -> None:
         if not data.get(key):
             errors.append(f"{rel(path)}: frontmatter missing required key '{key}'")
 
+    name = data.get("name")
+    if isinstance(name, str) and path.is_relative_to(ROOT / ".agents" / "skills"):
+        if len(name) > 64 or not SKILL_NAME_RE.fullmatch(name):
+            errors.append(
+                f"{rel(path)}: Agent Skills name must be <=64 lowercase letters, numbers, or hyphens"
+            )
+        if name != path.parent.name:
+            errors.append(
+                f"{rel(path)}: Agent Skills name {name!r} must match parent directory {path.parent.name!r}"
+            )
+
+    canonical_match = CANONICAL_WORKFLOW_RE.search(text)
+    if canonical_match:
+        canonical = canonical_match.group(1)
+        target = ROOT / canonical
+        if not canonical.startswith(".claude/"):
+            errors.append(f"{rel(path)}: canonical workflow must be under .claude/: {canonical}")
+        if not target.is_file():
+            errors.append(f"{rel(path)}: canonical workflow does not exist: {canonical}")
+
+        metadata = data.get("metadata", {})
+        source = metadata.get("source") if isinstance(metadata, dict) else None
+        if source != canonical:
+            errors.append(
+                f"{rel(path)}: metadata.source must match canonical workflow {canonical!r}"
+            )
+
+        description = data.get("description")
+        if isinstance(description, str) and len(description) > 1024:
+            errors.append(f"{rel(path)}: Codex adapter description exceeds 1024 characters")
+
     allowed = data.get("allowed-tools", "")
     if isinstance(allowed, str):
         for match in re.finditer(r"bun run ([^\s)]+)", allowed):
@@ -68,6 +104,35 @@ def check_skill(path: Path) -> None:
                 candidates = [ROOT / target, ROOT / ".agents" / target]
                 if not any(c.is_file() for c in candidates):
                     errors.append(f"{rel(path)}: allowed-tools references a missing file: {target}")
+
+
+def check_codex_workflow_coverage(skills: list[Path]) -> None:
+    """Ensure the opt-in Codex adapter layer tracks the current Claude workflows."""
+    if not CODEX_WORKFLOW_MARKER.is_file():
+        return
+
+    referenced: dict[str, list[Path]] = {}
+    for path in skills:
+        text = path.read_text(encoding="utf-8")
+        match = CANONICAL_WORKFLOW_RE.search(text)
+        if match:
+            referenced.setdefault(match.group(1), []).append(path)
+
+    expected = {
+        rel(path)
+        for path in (ROOT / ".claude" / "commands").glob("*.md")
+    }
+    for standalone in (
+        ".claude/skills/job-scraper/SKILL.md",
+        ".claude/skills/upskill/SKILL.md",
+    ):
+        if (ROOT / standalone).is_file():
+            expected.add(standalone)
+
+    for canonical in sorted(expected - referenced.keys()):
+        errors.append(
+            f"Codex workflow coverage: no .agents/skills adapter points to {canonical}"
+        )
 
 
 def check_command(path: Path) -> None:
@@ -105,6 +170,7 @@ def main() -> int:
 
     for skill in skills:
         check_skill(skill)
+    check_codex_workflow_coverage(skills)
     for command in commands:
         check_command(command)
     check_settings()
